@@ -5,12 +5,12 @@ import { sendPasswordResetEmail, signOut } from 'firebase/auth';
 import { doc, getDoc } from 'firebase/firestore';
 import { useEffect, useState } from 'react';
 import {
-  Alert,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
+    Alert,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { auth, db } from '../firebase/firebaseConfig';
@@ -40,6 +40,14 @@ const menuItems = [
     description: 'Academic calendar & events',
     screen: 'Calendar',
   },
+    {
+      id: '4',
+      title: 'Task Assignment',
+      icon: 'clipboard',
+      color: '#c0392b', // brick red
+      description: 'Create & manage task assignments',
+      screen: 'TaskAssignment',
+    },
   {
     id: '5',
     title: 'Class Status',
@@ -167,6 +175,7 @@ const FacultyDashboard = () => {
       StaffAdvisor: 'staff-advisor',
       Announcements: 'send-announcement',
       ClassStatus: 'class-status',
+        TaskAssignment: 'faculty-task-assignment',
     };
     const path = map[screen] || screen.toLowerCase();
     router.push(`/${path}`);

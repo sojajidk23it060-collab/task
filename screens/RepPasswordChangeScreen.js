@@ -8,18 +8,18 @@
 import { Ionicons } from '@expo/vector-icons';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { validatePasswordStrength } from '../utils/passwordGenerator';
@@ -189,7 +189,7 @@ const RepPasswordChangeScreen = () => {
               style={styles.infoIcon}
             />
             <Text style={styles.infoText}>
-              Changing your password is completely optional. 
+              Changing your password is completely optional.
               You can skip this step and change it later from your profile settings.
             </Text>
           </View>
@@ -307,7 +307,7 @@ const RepPasswordChangeScreen = () => {
 
           {/* Confirm Password */}
           <View style={styles.inputGroup}>
-            <Text style={styles.label}>Confirm Password</Text>
+            <Text style={styles.label}>Confirm New Password</Text>
             <View style={[
               styles.inputContainer,
               passwordMismatch && styles.inputContainerError,
@@ -321,7 +321,7 @@ const RepPasswordChangeScreen = () => {
               />
               <TextInput
                 style={styles.input}
-                placeholder="Confirm your password"
+                placeholder="Confirm your new password"
                 placeholderTextColor="#999"
                 value={confirmPassword}
                 onChangeText={setConfirmPassword}

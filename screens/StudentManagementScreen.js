@@ -70,7 +70,7 @@ const StudentManagementScreen = () => {
   const [savedCredentials, setSavedCredentials] = useState([]);
   const [credentialsModalVisible, setCredentialsModalVisible] = useState(false);
   const [credentialsYearLabel, setCredentialsYearLabel] = useState('');
-  const [academicYear, setAcademicYear] = useState(2027);
+  const [academicYear, setAcademicYear] = useState(2025);
   const [promoting, setPromoting] = useState(false);
 
   // Calculate academic year for each year level dynamically
@@ -84,9 +84,9 @@ const StudentManagementScreen = () => {
     return academicYear - yearLevel + 1;
   }, [academicYear]);
 
-  const yearOptions = useMemo(() => buildYearOptions(academicYear), [academicYear]);
-  const selectedYearMeta = useMemo(() => getYearMeta(selectedYear, academicYear), [selectedYear, academicYear]);
-  const getYearTitle = useCallback((year) => getYearMeta(year, academicYear).fullLabel, [academicYear]);
+  const yearOptions = useMemo(() => buildYearOptions(2025), []);
+  const selectedYearMeta = useMemo(() => getYearMeta(selectedYear, 2025), [selectedYear]);
+  const getYearTitle = useCallback((year) => getYearMeta(year, 2025).fullLabel, []);
 
 
   // Faculty department info
@@ -1699,9 +1699,9 @@ const StudentManagementScreen = () => {
         // AUTO-CREATE: User doesn't exist, create Firebase Auth account + user doc
         console.log('📝 Creating new auth account for CR:', normalizedEmail);
 
-          // Generate CR password in format: firstname@1234
-          const studentFirstName = student.firstName || student.name?.split(' ')[0] || 'Student';
-          const crPassword = generateCRPassword(studentFirstName);
+        // Generate CR password in format: firstname@1234
+        const studentFirstName = student.firstName || student.name?.split(' ')[0] || 'Student';
+        const crPassword = generateCRPassword(studentFirstName);
 
         try {
           // Use secondary auth to avoid logging out the admin

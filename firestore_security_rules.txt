@@ -256,6 +256,37 @@ service cloud.firestore {
       allow write: if false;
     }
 
+      // ==========================================
+      // TASK ASSIGNMENTS COLLECTION
+      // ==========================================
+      // Faculty creates task assignments for their department/year
+      // Class Representatives update task completion status
+    
+      match /colleges/{collegeId}/departments/{deptId}/years/{yearId}/taskAssignments/{taskId} {
+      
+        // Read: Authenticated users (Faculty and CR) can read tasks for their department
+        allow read: if isAuthenticated();
+      
+        // Create: Only faculty can create task assignments
+        allow create: if isAuthenticated() && 
+                         isFaculty(request.auth.uid) &&
+                         request.resource.data.createdBy == request.auth.uid;
+      
+        // Update: Faculty can update their own tasks, CR can update student completion status
+        allow update: if isAuthenticated() && (
+                         // Faculty can edit task title and details
+                         (isFaculty(request.auth.uid) && resource.data.createdBy == request.auth.uid) ||
+                         // CR can only update the students array (completion status)
+                         (isActiveRep(request.auth.uid) && 
+                          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['students']))
+                       );
+      
+        // Delete: Only faculty who created the task can delete it
+        allow delete: if isAuthenticated() && 
+                         isFaculty(request.auth.uid) &&
+                         resource.data.createdBy == request.auth.uid;
+      }
+
     // ==========================================
     // CATCH-ALL RULE
     // ==========================================

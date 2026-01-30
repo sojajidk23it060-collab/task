@@ -5,12 +5,12 @@ import { signOut } from 'firebase/auth';
 import { collection, collectionGroup, doc, getDoc, getDocs, query, where } from 'firebase/firestore';
 import { useCallback, useEffect, useState } from 'react';
 import {
-  Alert,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View
+    Alert,
+    ScrollView,
+    StyleSheet,
+    Text,
+    TouchableOpacity,
+    View
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { auth, db } from '../firebase/firebaseConfig';
@@ -210,6 +210,14 @@ const CRDashboard = () => {
       description: 'View class schedule',
       screen: '/timetable',
     },
+      {
+        id: '3a',
+        title: 'Task Assignment',
+        icon: 'clipboard',
+        color: '#c0392b',
+        description: 'Update task completion',
+        screen: '/cr-task-assignment',
+      },
     {
       id: '4',
       title: 'Announcements',

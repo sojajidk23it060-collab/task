@@ -10,18 +10,18 @@
 
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    KeyboardAvoidingView,
-    Platform,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { validatePasswordStrength } from '../utils/passwordGenerator';
@@ -223,7 +223,7 @@ const RepForgotPasswordScreen = () => {
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>Enter Your Email</Text>
       <Text style={styles.stepDescription}>
-        Enter the email address associated with your Class Representative account. 
+        Enter the email address associated with your Class Representative account.
         A password reset link will be sent to this email.
       </Text>
 
@@ -269,7 +269,7 @@ const RepForgotPasswordScreen = () => {
           style={styles.infoIcon}
         />
         <Text style={styles.infoText}>
-          Only active Class Representatives can request password resets. 
+          Only active Class Representatives can request password resets.
           If you were recently replaced, you will not be able to reset your password.
         </Text>
       </View>
@@ -283,7 +283,7 @@ const RepForgotPasswordScreen = () => {
     <View style={styles.stepContainer}>
       <Text style={styles.stepTitle}>Enter Reset Token</Text>
       <Text style={styles.stepDescription}>
-        A reset token has been sent to {email}. 
+        A reset token has been sent to {email}.
         Please check your email and paste the token below.
       </Text>
 
@@ -421,7 +421,7 @@ const RepForgotPasswordScreen = () => {
 
         {/* Confirm Password Input */}
         <View style={styles.inputGroup}>
-          <Text style={styles.label}>Confirm Password</Text>
+          <Text style={styles.label}>Confirm New Password</Text>
           <View style={[
             styles.inputContainer,
             passwordMismatch && styles.inputContainerError,
@@ -435,7 +435,7 @@ const RepForgotPasswordScreen = () => {
             />
             <TextInput
               style={styles.input}
-              placeholder="Confirm your password"
+              placeholder="Confirm your new password"
               placeholderTextColor="#999"
               value={confirmPassword}
               onChangeText={setConfirmPassword}
